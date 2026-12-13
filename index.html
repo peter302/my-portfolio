@@ -2,494 +2,374 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Peter Kuria — Machine Learning &amp; Web Developer</title>
-<meta name="description" content="Peter Kuria builds machine learning models for risk prediction and full-stack web applications with Django, Flask and Angular.">
+<meta name="description" content="Peter Kuria builds machine learning models for risk prediction and full-stack web apps with Django, Flask and Angular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231f4d3a'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='34' fill='%23f6f3ec'>PK</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%236366f1'/><stop offset='1' stop-color='%23ec4899'/></linearGradient></defs><rect width='64' height='64' rx='18' fill='url(%23g)'/><text x='50%' y='55%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='800' font-size='26' fill='white'>PK</text></svg>">
 <style>
   :root {
-    --paper: #f6f3ec;
-    --card: #fffdf8;
-    --ink: #1c1b19;
-    --muted: #6b675f;
-    --line: #e3ddd0;
-    --accent: #1f4d3a;
-    --accent-soft: #e4ede6;
-    --warm: #b5532e;
-    --radius: 14px;
-    --serif: "Fraunces", Georgia, serif;
-    --sans: "Inter", system-ui, -apple-system, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #141513;
-      --card: #1c1e1b;
-      --ink: #ecebe6;
-      --muted: #9c9a92;
-      --line: #2e302c;
-      --accent: #8fc5a8;
-      --accent-soft: #1f2c25;
-      --warm: #e08a62;
-    }
+    --bg: #f3f3f5;
+    --ink: #111114;
+    --muted: #707078;
+    --tile: #ffffff;
+    --radius: 28px;
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 17px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
-  /* Nav */
-  nav {
-    position: sticky; top: 0; z-index: 10;
-    background: color-mix(in srgb, var(--paper) 85%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
+  /* Intro */
+  .intro { padding: 96px 0 72px; max-width: 760px; }
+  .avatar {
+    width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center;
+    background: linear-gradient(135deg, #6366f1, #ec4899); color: #fff; font-weight: 800; font-size: 26px;
+    box-shadow: 0 14px 30px -12px rgba(99,102,241,.6); margin-bottom: 32px;
   }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
-  .logo { font-family: var(--serif); font-weight: 600; font-size: 20px; text-decoration: none; }
-  .logo span { color: var(--accent); }
-  nav ul { display: flex; gap: 28px; list-style: none; }
-  nav ul a { text-decoration: none; font-size: 15px; color: var(--muted); transition: color .2s; }
-  nav ul a:hover { color: var(--ink); }
+  .intro h1 { font-size: clamp(40px, 6.4vw, 72px); font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; }
+  .intro h1 .grad { background: linear-gradient(90deg, #6366f1, #ec4899 60%, #f59e0b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .intro p { font-size: 20px; color: var(--muted); margin-top: 24px; max-width: 600px; }
+  .links { display: flex; gap: 10px; margin-top: 32px; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 15px; background: var(--tile); box-shadow: 0 1px 2px rgba(0,0,0,.06); transition: transform .2s, box-shadow .2s; }
+  .pill:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(0,0,0,.25); }
+  .pill.dark { background: var(--ink); color: #fff; }
 
-  /* Hero */
-  header.hero { padding: 120px 0 96px; }
-  .eyebrow {
-    font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
-    color: var(--accent); display: inline-flex; align-items: center; gap: 10px;
-  }
-  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-  h1 {
-    font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 7vw, 84px);
-    line-height: 1.04; letter-spacing: -0.02em; margin: 22px 0 28px; max-width: 14ch;
-  }
-  h1 em { font-style: italic; color: var(--accent); }
-  .lede { font-size: 20px; color: var(--muted); max-width: 58ch; }
-  .cta { display: flex; gap: 14px; margin-top: 40px; flex-wrap: wrap; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px;
-    font-weight: 500; font-size: 15px; text-decoration: none; transition: transform .15s, background .2s;
-  }
-  .btn:hover { transform: translateY(-2px); }
-  .btn.primary { background: var(--ink); color: var(--paper); }
-  .btn.ghost { border: 1px solid var(--line); }
-  .btn.ghost:hover { background: var(--card); }
+  /* Section labels */
+  .label { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 4px 22px; }
+  .label h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+  .label span { color: var(--muted); font-size: 15px; }
+  section { padding-bottom: 88px; }
 
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 80px; }
-  .stat { background: var(--card); padding: 24px; }
-  .stat b { display: block; font-family: var(--serif); font-weight: 400; font-size: 38px; line-height: 1.1; }
-  .stat span { font-size: 14px; color: var(--muted); }
-
-  /* Sections */
-  section { padding: 96px 0; border-top: 1px solid var(--line); }
-  .section-head { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; margin-bottom: 56px; align-items: end; }
-  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.5vw, 52px); line-height: 1.1; letter-spacing: -0.015em; }
-  .section-head p { color: var(--muted); }
-  .num { font-family: var(--mono); font-size: 13px; color: var(--muted); display: block; margin-bottom: 14px; }
-
-  /* ML cards */
-  .ml-grid { display: grid; gap: 22px; }
-  .ml-card {
-    display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px;
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 36px; text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s;
+  /* Tiles */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .tile {
+    position: relative; border-radius: var(--radius); overflow: hidden; color: #fff;
+    min-height: 460px; padding: 40px; display: flex; flex-direction: column;
+    transform-style: preserve-3d; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+    box-shadow: 0 2px 4px rgba(0,0,0,.04);
+    will-change: transform;
   }
-  .ml-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(0,0,0,.25); }
-  .ml-card h3 { font-family: var(--serif); font-weight: 600; font-size: 26px; line-height: 1.2; margin: 10px 0 12px; }
-  .ml-card p { color: var(--muted); font-size: 16px; }
-  .tag { font-family: var(--mono); font-size: 12px; color: var(--warm); letter-spacing: .04em; text-transform: uppercase; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-  .chip { font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
-  .metrics { display: grid; gap: 14px; align-content: center; border-left: 1px solid var(--line); padding-left: 36px; }
-  .metric { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .metric span { font-size: 14px; color: var(--muted); }
-  .metric b { font-family: var(--serif); font-weight: 400; font-size: 32px; white-space: nowrap; }
-  .bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; margin-top: -6px; }
-  .bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width 1.2s cubic-bezier(.2,.7,.2,1); }
-  .in .bar i, html:not(.js) .bar i { width: var(--w); }
-  .arrow { display: inline-block; margin-top: 20px; font-size: 14px; font-weight: 500; color: var(--accent); }
+  .tile:hover { box-shadow: 0 40px 70px -30px rgba(20,20,40,.45); }
+  .tile.wide { grid-column: span 2; min-height: 420px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; }
+  .tile .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+  .tile h3 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; margin: 12px 0 14px; }
+  .tile p { font-size: 16.5px; opacity: .88; max-width: 46ch; }
+  .tile .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .tile .tags span { font-size: 13px; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.18); backdrop-filter: blur(4px); }
+  .tile .go { margin-top: 26px; font-weight: 700; font-size: 15px; display: inline-flex; gap: 6px; align-items: center; }
+  .tile .go::after { content: "→"; transition: transform .2s; }
+  .tile:hover .go::after { transform: translateX(4px); }
+  .tile .visual { margin-top: auto; padding-top: 32px; transform: translateZ(30px); }
+  .tile.wide .visual { margin-top: 0; padding-top: 0; }
 
-  .notebooks { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
-  .nb { background: transparent; border: 1px dashed var(--line); border-radius: var(--radius); padding: 26px; text-decoration: none; transition: border-color .2s; }
-  .nb:hover { border-color: var(--accent); border-style: solid; }
-  .nb h4 { font-size: 17px; font-weight: 600; margin: 6px 0 6px; }
-  .nb p { font-size: 15px; color: var(--muted); }
+  /* Colour themes */
+  .t-indigo { background: radial-gradient(120% 120% at 100% 0%, #8b5cf6 0%, #6366f1 40%, #3730a3 100%); }
+  .t-sunset { background: radial-gradient(120% 120% at 0% 0%, #fb923c 0%, #f43f5e 55%, #be123c 100%); }
+  .t-mint   { background: radial-gradient(120% 120% at 100% 100%, #34d399 0%, #10b981 40%, #0f766e 100%); }
+  .t-sky    { background: radial-gradient(120% 120% at 0% 100%, #38bdf8 0%, #0ea5e9 45%, #1d4ed8 100%); }
+  .t-amber  { background: radial-gradient(120% 120% at 100% 0%, #fde047 0%, #f59e0b 50%, #c2410c 100%); }
+  .t-pink   { background: radial-gradient(120% 120% at 0% 0%, #f9a8d4 0%, #ec4899 45%, #9d174d 100%); }
+  .t-ink    { background: radial-gradient(120% 120% at 100% 0%, #3f3f46 0%, #18181b 60%, #09090b 100%); }
+  .t-lime   { background: radial-gradient(120% 120% at 0% 100%, #a3e635 0%, #65a30d 50%, #365314 100%); }
 
-  /* Web projects */
-  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
-  .filters button {
-    font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 999px; cursor: pointer;
-    border: 1px solid var(--line); background: transparent; color: var(--muted); transition: all .2s;
-  }
-  .filters button:hover { color: var(--ink); }
-  .filters button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .web-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .web-card {
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 26px; text-decoration: none; display: flex; flex-direction: column; gap: 10px;
-    transition: border-color .2s, transform .2s, opacity .3s;
-  }
-  .web-card:hover { border-color: var(--accent); transform: translateY(-3px); }
-  .web-card.hide { display: none; }
-  .web-card .top { display: flex; justify-content: space-between; align-items: center; }
-  .web-card .year { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .web-card h4 { font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.25; }
-  .web-card p { font-size: 15px; color: var(--muted); flex: 1; }
-  .web-card .gh { font-size: 13px; font-weight: 500; color: var(--accent); }
-  .more { margin-top: 28px; color: var(--muted); font-size: 15px; }
-  .more a { color: var(--accent); }
+  /* Metric card visual */
+  .glass { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); border-radius: 20px; padding: 24px; backdrop-filter: blur(8px); }
+  .big { font-size: clamp(52px, 7vw, 84px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .big small { font-size: 16px; font-weight: 600; letter-spacing: 0; opacity: .8; display: block; margin-top: 8px; }
+  .minis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .mini { background: rgba(255,255,255,.14); border-radius: 14px; padding: 12px 14px; }
+  .mini b { display: block; font-size: 22px; font-weight: 800; }
+  .mini span { font-size: 13px; opacity: .8; }
+  svg.chart { width: 100%; height: auto; display: block; margin-top: 14px; }
+
+  /* Browser mock visual */
+  .browser { background: rgba(255,255,255,.95); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 50px -20px rgba(0,0,0,.45); color: var(--ink); }
+  .browser .bar { display: flex; gap: 6px; padding: 12px 14px; background: #f1f1f4; }
+  .browser .bar i { width: 10px; height: 10px; border-radius: 50%; background: #d4d4d8; }
+  .browser .bar i:nth-child(1) { background: #fb7185; } .browser .bar i:nth-child(2) { background: #fbbf24; } .browser .bar i:nth-child(3) { background: #34d399; }
+  .browser .body { padding: 18px; display: grid; gap: 10px; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .blk { background: #e8e8ee; border-radius: 8px; height: 12px; }
+  .ph { border-radius: 10px; aspect-ratio: 1; }
+  .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; flex: none; }
+
+  /* Small tiles */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
+  .small { min-height: 260px; padding: 32px; }
+  .small h3 { font-size: 26px; }
+
+  /* Compact list */
+  .list { background: var(--tile); border-radius: var(--radius); padding: 12px 32px; margin-top: 24px; }
+  .item { display: grid; grid-template-columns: 1.1fr 2fr auto; gap: 20px; align-items: center; padding: 18px 0; border-bottom: 1px solid #ececf0; transition: padding .2s; }
+  .item:last-child { border-bottom: 0; }
+  .item:hover { padding-left: 8px; }
+  .item b { font-weight: 700; }
+  .item p { color: var(--muted); font-size: 15px; }
+  .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .b-dj { background: #dcfce7; color: #166534; } .b-fl { background: #e0e7ff; color: #3730a3; }
+  .b-ng { background: #ffe4e6; color: #9f1239; } .b-fe { background: #fef3c7; color: #92400e; }
 
   /* Skills */
-  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .skill { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
-  .skill h4 { font-family: var(--serif); font-weight: 600; font-size: 21px; margin-bottom: 14px; }
-  .skill ul { list-style: none; display: grid; gap: 8px; }
-  .skill li { font-size: 15px; display: flex; gap: 10px; align-items: baseline; }
-  .skill li::before { content: "→"; color: var(--accent); font-size: 13px; }
-
-  /* Timeline */
-  .timeline { position: relative; display: grid; gap: 0; }
-  .t-item { display: grid; grid-template-columns: 140px 1fr; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--line); }
-  .t-item:last-child { border-bottom: 0; }
-  .t-year { font-family: var(--mono); font-size: 14px; color: var(--accent); padding-top: 4px; }
-  .t-item h4 { font-family: var(--serif); font-weight: 600; font-size: 22px; margin-bottom: 6px; }
-  .t-item p { color: var(--muted); font-size: 16px; max-width: 62ch; }
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .skill { background: var(--tile); border-radius: var(--radius); padding: 32px; }
+  .skill h3 { font-size: 20px; font-weight: 800; margin-bottom: 16px; display: flex; gap: 10px; align-items: center; }
+  .skill h3 i { width: 12px; height: 12px; border-radius: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { font-size: 14px; font-weight: 500; padding: 7px 13px; border-radius: 999px; background: var(--bg); }
 
   /* Contact */
-  .contact { text-align: center; padding: 120px 0; }
-  .contact h2 { font-size: clamp(40px, 6vw, 68px); max-width: 16ch; margin: 18px auto 24px; }
-  .contact p { color: var(--muted); max-width: 48ch; margin: 0 auto 36px; }
-  .contact .cta { justify-content: center; }
-  footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 14px; color: var(--muted); }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .contact { text-align: center; padding: 80px 32px; }
+  .contact h2 { font-size: clamp(36px, 5.5vw, 64px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
+  .contact p { font-size: 18px; opacity: .85; margin: 18px auto 30px; max-width: 520px; }
+  .contact { min-height: 0; align-items: center; }
+  .contact .pill { background: #fff; color: var(--ink); align-self: center; }
+  footer { padding: 0 0 48px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
-  /* Reveal */
-  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-  .js .reveal.in { opacity: 1; transform: none; }
+  /* Reveal (only when JS runs) */
+  .js .reveal { opacity: 0; translate: 0 24px; transition: opacity .8s ease, translate .8s ease; }
+  .js .reveal.in { opacity: 1; translate: 0 0; }
+
   @media (prefers-reduced-motion: reduce) {
-    .js .reveal { opacity: 1; transform: none; transition: none; }
-    .bar i { transition: none; }
+    .js .reveal { opacity: 1; translate: none; transition: none; }
+    .tile { transition: none; }
     html { scroll-behavior: auto; }
   }
-
-  /* Responsive */
   @media (max-width: 900px) {
-    .section-head, .ml-card { grid-template-columns: 1fr; }
-    .metrics { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 24px; }
-    .web-grid, .skills { grid-template-columns: 1fr 1fr; }
-    .stats { grid-template-columns: 1fr 1fr; }
+    .grid, .grid3, .skills { grid-template-columns: 1fr; }
+    .tile.wide { grid-column: auto; grid-template-columns: 1fr; }
+    .tile { min-height: 0; padding: 30px; }
+    .item { grid-template-columns: 1fr auto; }
+    .item p { grid-column: 1 / -1; grid-row: 2; }
   }
-  @media (max-width: 620px) {
-    nav ul { display: none; }
-    header.hero { padding: 72px 0 64px; }
-    section { padding: 72px 0; }
-    .web-grid, .skills, .notebooks { grid-template-columns: 1fr; }
-    .ml-card { padding: 26px; }
-    .t-item { grid-template-columns: 1fr; gap: 6px; }
+  @media (max-width: 560px) {
+    .intro { padding: 64px 0 48px; }
+    .list { padding: 6px 22px; }
+    .label { flex-direction: column; gap: 2px; }
   }
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<div class="wrap">
 
-<nav>
-  <div class="wrap">
-    <a href="#" class="logo">Peter Kuria<span>.</span></a>
-    <ul>
-      <li><a href="#ml">Machine Learning</a></li>
-      <li><a href="#web">Web</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#journey">Journey</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
-
-<header class="hero wrap">
-  <span class="eyebrow">Machine Learning · Full-Stack Web</span>
-  <h1>I build models that <em>predict risk</em> and apps people use.</h1>
-  <p class="lede">I'm Peter Kuria, a developer who started out building web apps with Django, Flask and Angular and now trains machine learning models for financial and climate risk. I care about honest evaluation, clean pipelines, and software that's easy to use.</p>
-  <div class="cta">
-    <a class="btn primary" href="#ml">See my ML work ↓</a>
-    <a class="btn ghost" href="https://github.com/peter302" target="_blank" rel="noopener">GitHub ↗</a>
-  </div>
-
-  <div class="stats reveal">
-    <div class="stat"><b>0.907</b><span>Best AUC: liquidity stress</span></div>
-    <div class="stat"><b>3</b><span>End-to-end ML pipelines</span></div>
-    <div class="stat"><b>20+</b><span>Web apps &amp; sites shipped</span></div>
-    <div class="stat"><b>2018</b><span>Writing code since</span></div>
-  </div>
-</header>
-
-<section id="ml">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div><span class="num">01 / Machine Learning</span><h2>Risk prediction, done carefully.</h2></div>
-      <p>Classification on tabular data, built as reproducible pipelines: feature engineering, cross-validated gradient boosting, and metrics chosen for the problem instead of for a nice-looking number.</p>
+  <header class="intro">
+    <div class="avatar" aria-hidden="true">PK</div>
+    <h1>Hi, I'm Peter. I build <span class="grad">machine learning models</span> and web apps.</h1>
+    <p>I started out making Django, Flask and Angular apps. Now I train models that predict financial and climate risk, with clean pipelines and honest evaluation.</p>
+    <div class="links">
+      <a class="pill dark" href="#ml">See my work ↓</a>
+      <a class="pill" href="https://github.com/peter302" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
+  </header>
 
-    <div class="ml-grid">
-      <a class="ml-card reveal" href="https://github.com/peter302/Financial-Stress-Prediction-Challenge" target="_blank" rel="noopener">
+  <!-- MACHINE LEARNING -->
+  <section id="ml">
+    <div class="label reveal"><h2>Machine Learning</h2><span>Prediction models on real-world tabular data</span></div>
+    <div class="grid">
+
+      <a class="tile wide t-indigo reveal" data-tilt href="https://github.com/peter302/Financial-Stress-Prediction-Challenge" target="_blank" rel="noopener">
         <div>
-          <span class="tag">Zindi Challenge · Fintech</span>
+          <span class="kicker">Zindi Challenge · Fintech</span>
           <h3>Liquidity Stress Prediction</h3>
-          <p>Predicts whether a mobile money customer will hit liquidity stress in the next 30 days, using six months of transaction history. A modular pipeline with config, data, features, and a LightGBM model trained with 5-fold CV, runnable end to end from one script.</p>
-          <div class="chips"><span class="chip">LightGBM</span><span class="chip">pandas</span><span class="chip">scikit-learn</span><span class="chip">5-fold CV</span></div>
-          <span class="arrow">View repository →</span>
+          <p>Predicts whether a mobile money customer will run into liquidity stress in the next 30 days, from six months of transaction history. A modular pipeline with LightGBM and 5-fold cross-validation, runnable end to end from one script.</p>
+          <div class="tags"><span>LightGBM</span><span>pandas</span><span>scikit-learn</span><span>5-fold CV</span></div>
+          <span class="go">View on GitHub</span>
         </div>
-        <div class="metrics">
-          <div class="metric"><span>AUC (out-of-fold)</span><b>0.907</b></div>
-          <div class="bar"><i style="--w:90.7%"></i></div>
-          <div class="metric"><span>Log loss</span><b>0.250</b></div>
-          <div class="metric"><span>Blended score</span><b>0.187</b></div>
-        </div>
-      </a>
-
-      <a class="ml-card reveal" href="https://github.com/peter302/Predicting-Corporate-Bankruptcy-in-Taiwan-Using-Machine-Learning" target="_blank" rel="noopener">
-        <div>
-          <span class="tag">WorldQuant University · Finance</span>
-          <h3>Corporate Bankruptcy Prediction (Taiwan)</h3>
-          <p>Flags companies at risk of bankruptcy from 95 financial ratios across 6,137 firms, where only 6% go bankrupt. Fixed oversampling leakage by moving SMOTE inside the CV pipeline, and tuned for minority-class F1 instead of misleading accuracy.</p>
-          <div class="chips"><span class="chip">Random Forest</span><span class="chip">SMOTE</span><span class="chip">imbalanced-learn</span><span class="chip">GridSearchCV</span></div>
-          <span class="arrow">View repository →</span>
-        </div>
-        <div class="metrics">
-          <div class="metric"><span>Bankrupt-class recall</span><b>0.41 → 0.68</b></div>
-          <div class="bar"><i style="--w:68%"></i></div>
-          <div class="metric"><span>Bankrupt-class F1</span><b>0.71</b></div>
-          <div class="bar"><i style="--w:71%"></i></div>
+        <div class="visual">
+          <div class="glass">
+            <div class="big">0.907<small>AUC, out-of-fold</small></div>
+            <svg class="chart" viewBox="0 0 300 120" aria-hidden="true">
+              <path d="M0 120 L300 0" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 5" fill="none"/>
+              <path d="M0 120 C 10 40, 60 14, 300 4 L300 120 Z" fill="rgba(255,255,255,.16)"/>
+              <path d="M0 120 C 10 40, 60 14, 300 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+            <div class="minis"><div class="mini"><b>0.250</b><span>Log loss</span></div><div class="mini"><b>0.187</b><span>Blended score</span></div></div>
+          </div>
         </div>
       </a>
 
-      <a class="ml-card reveal" href="https://github.com/peter302/Climate-Risk-and-Health-Prediction-Challenge" target="_blank" rel="noopener">
-        <div>
-          <span class="tag">Challenge · Climate &amp; Health</span>
-          <h3>Climate Risk &amp; Health Classification</h3>
-          <p>Classifies whether recorded deaths fall into a climate-sensitive category. Joins mortality and weather data, engineers date and weather-range features, and trains LightGBM with 5-fold cross-validation.</p>
-          <div class="chips"><span class="chip">LightGBM</span><span class="chip">Feature engineering</span><span class="chip">pandas</span></div>
-          <span class="arrow">View repository →</span>
-        </div>
-        <div class="metrics">
-          <div class="metric"><span>Final score</span><b>0.787</b></div>
-          <div class="bar"><i style="--w:78.7%"></i></div>
-          <div class="metric"><span>AUC (out-of-fold)</span><b>0.811</b></div>
-          <div class="metric"><span>F1 (out-of-fold)</span><b>0.771</b></div>
+      <a class="tile t-sunset reveal" data-tilt href="https://github.com/peter302/Predicting-Corporate-Bankruptcy-in-Taiwan-Using-Machine-Learning" target="_blank" rel="noopener">
+        <span class="kicker">WorldQuant University · Finance</span>
+        <h3>Corporate Bankruptcy Prediction</h3>
+        <p>Flags Taiwanese companies at risk of bankruptcy from 95 financial ratios, where only 6% go bankrupt. Moved SMOTE inside the CV pipeline to stop leakage and tuned for minority-class F1.</p>
+        <div class="tags"><span>Random Forest</span><span>SMOTE</span><span>imbalanced-learn</span></div>
+        <div class="visual">
+          <div class="glass">
+            <div class="big" style="font-size:clamp(44px,5vw,64px);white-space:nowrap">0.41 → 0.68<small>Recall on bankrupt companies</small></div>
+            <div class="minis"><div class="mini"><b>0.71</b><span>Bankrupt-class F1</span></div><div class="mini"><b>6,137</b><span>Companies</span></div></div>
+          </div>
         </div>
       </a>
+
+      <a class="tile t-mint reveal" data-tilt href="https://github.com/peter302/Climate-Risk-and-Health-Prediction-Challenge" target="_blank" rel="noopener">
+        <span class="kicker">Challenge · Climate &amp; Health</span>
+        <h3>Climate Risk Classification</h3>
+        <p>Classifies whether recorded deaths fall into a climate-sensitive category. Joins mortality and weather data, engineers date and weather-range features, and trains LightGBM with 5-fold CV.</p>
+        <div class="tags"><span>LightGBM</span><span>Feature engineering</span><span>pandas</span></div>
+        <div class="visual">
+          <div class="glass">
+            <div class="big">0.787<small>Final score</small></div>
+            <div class="minis"><div class="mini"><b>0.811</b><span>AUC (OOF)</span></div><div class="mini"><b>0.771</b><span>F1 (OOF)</span></div></div>
+          </div>
+        </div>
+      </a>
+
     </div>
 
-    <div class="notebooks">
-      <a class="nb reveal" href="https://github.com/peter302/Investigate_a_Dataset" target="_blank" rel="noopener">
-        <span class="tag">Notebook · EDA</span>
-        <h4>Investigate a Dataset</h4>
-        <p>Exploratory data analysis with pandas and seaborn: cleaning, asking questions, and visualising the answers.</p>
+    <div class="grid3">
+      <a class="tile small t-amber reveal" data-tilt href="https://github.com/peter302/Investigate_a_Dataset" target="_blank" rel="noopener">
+        <span class="kicker">Notebook · EDA</span>
+        <h3>Investigate a Dataset</h3>
+        <p>Exploratory analysis with pandas and seaborn: cleaning, asking questions, and visualising the answers.</p>
+        <span class="go">View notebook</span>
       </a>
-      <a class="nb reveal" href="https://github.com/peter302/pandas-product-sales-analysis" target="_blank" rel="noopener">
-        <span class="tag">Notebook · Analysis</span>
-        <h4>Product Sales Analysis</h4>
+      <a class="tile small t-pink reveal" data-tilt href="https://github.com/peter302/pandas-product-sales-analysis" target="_blank" rel="noopener">
+        <span class="kicker">Notebook · Analysis</span>
+        <h3>Product Sales Analysis</h3>
         <p>Sales data analysed with pandas to find best-selling products, peak months and buying patterns.</p>
+        <span class="go">View notebook</span>
       </a>
+      <div class="tile small t-ink reveal">
+        <span class="kicker">Toolkit</span>
+        <h3>How I work</h3>
+        <p>Pick the metric that fits the problem, keep resampling inside cross-validation, and make every result reproducible from one command.</p>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="web">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div><span class="num">02 / Web</span><h2>Full-stack apps, from database to UI.</h2></div>
-      <p>Social apps with authentication, uploads, voting and comments, built with Django and Flask, plus single-page apps in Angular that consume public APIs.</p>
-    </div>
+  <!-- WEB -->
+  <section id="web">
+    <div class="label reveal"><h2>Web Development</h2><span>Full-stack apps with Django, Flask and Angular</span></div>
+    <div class="grid">
 
-    <div class="filters reveal" role="group" aria-label="Filter projects">
-      <button class="on" data-f="all">All</button>
-      <button data-f="django">Django</button>
-      <button data-f="flask">Flask</button>
-      <button data-f="angular">Angular</button>
-      <button data-f="frontend">HTML / CSS / JS</button>
-    </div>
-
-    <div class="web-grid" id="webGrid">
-      <a class="web-card reveal" data-k="django" href="https://github.com/peter302/InstaPhotos" target="_blank" rel="noopener">
-        <div class="top"><span class="tag">Django</span><span class="year">2018</span></div>
-        <h4>InstaPhotos</h4>
-        <p>An Instagram-style clone: accounts, image uploads, following users, and a photo feed.</p>
-        <span class="gh">View code →</span>
+      <a class="tile t-pink reveal" data-tilt href="https://github.com/peter302/InstaPhotos" target="_blank" rel="noopener">
+        <span class="kicker">Django</span>
+        <h3>InstaPhotos</h3>
+        <p>An Instagram-style clone with accounts, image uploads, following other users, and a photo feed.</p>
+        <div class="visual">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i></div>
+            <div class="body">
+              <div class="row"><span class="dot" style="background:linear-gradient(135deg,#f9a8d4,#ec4899)"></span><div class="blk" style="width:40%"></div></div>
+              <div class="photos">
+                <div class="ph" style="background:linear-gradient(135deg,#fde68a,#f97316)"></div>
+                <div class="ph" style="background:linear-gradient(135deg,#a5b4fc,#6366f1)"></div>
+                <div class="ph" style="background:linear-gradient(135deg,#6ee7b7,#059669)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </a>
-      <a class="web-card reveal" data-k="django" href="https://github.com/peter302/my-neighbourhood" target="_blank" rel="noopener">
-        <div class="top"><span class="tag">Django</span><span class="year">2020</span></div>
-        <h4>My Neighbourhood</h4>
+
+      <a class="tile t-sky reveal" data-tilt href="https://github.com/peter302/my-neighbourhood" target="_blank" rel="noopener">
+        <span class="kicker">Django</span>
+        <h3>My Neighbourhood</h3>
         <p>Join your neighbourhood, find local businesses and emergency contacts, and post updates your neighbours can see.</p>
-        <span class="gh">View code →</span>
+        <div class="visual">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i></div>
+            <div class="body">
+              <div class="row"><span class="dot" style="background:#38bdf8"></span><div style="flex:1;display:grid;gap:6px"><div class="blk" style="width:55%"></div><div class="blk" style="width:85%;height:9px"></div></div></div>
+              <div class="row"><span class="dot" style="background:#fbbf24"></span><div style="flex:1;display:grid;gap:6px"><div class="blk" style="width:40%"></div><div class="blk" style="width:70%;height:9px"></div></div></div>
+              <div class="row"><span class="dot" style="background:#34d399"></span><div style="flex:1;display:grid;gap:6px"><div class="blk" style="width:60%"></div><div class="blk" style="width:78%;height:9px"></div></div></div>
+            </div>
+          </div>
+        </div>
       </a>
-      <a class="web-card reveal" data-k="django" href="https://github.com/peter302/project-lis" target="_blank" rel="noopener">
-        <div class="top"><span class="tag">Django</span><span class="year">2020</span></div>
-        <h4>Project Showcase</h4>
-        <p>Post your projects to be rated and reviewed, then like and comment on what other developers share.</p>
-        <span class="gh">View code →</span>
+
+      <a class="tile t-amber reveal" data-tilt href="https://github.com/peter302/one-minute-pitch" target="_blank" rel="noopener">
+        <span class="kicker">Flask</span>
+        <h3>One Minute Pitch</h3>
+        <p>Share short pitches by category, from pick-up lines to product pitches, then comment and vote on others.</p>
+        <div class="visual">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i></div>
+            <div class="body">
+              <div class="row"><div class="blk" style="width:22%;background:#fde68a"></div><div class="blk" style="width:22%"></div><div class="blk" style="width:22%"></div></div>
+              <div class="row"><div style="flex:1;display:grid;gap:6px"><div class="blk" style="width:90%"></div><div class="blk" style="width:65%;height:9px"></div></div><b style="font-size:13px;color:#16a34a">▲ 24</b></div>
+              <div class="row"><div style="flex:1;display:grid;gap:6px"><div class="blk" style="width:80%"></div><div class="blk" style="width:55%;height:9px"></div></div><b style="font-size:13px;color:#16a34a">▲ 17</b></div>
+            </div>
+          </div>
+        </div>
       </a>
-      <a class="web-card reveal" data-k="django" href="https://github.com/peter302/tribune" target="_blank" rel="noopener">
-        <div class="top"><span class="tag">Django</span><span class="year">2021</span></div>
-        <h4>Tribune</h4>
-        <p>A Django news site with articles, an editors' admin, and a newsletter sign-up.</p>
-        <span class="gh">View code →</span>
-      </a>
-      <a class="web-card reveal" data-k="django" href="https://github.com/peter302/petergallary" target="_blank" rel="noopener">
-        <div class="top"><span class="tag">Django</span><span class="year">2021</span></div>
-        <h4>Personal Gallery</h4>
-        <p>A personal photo gallery with categories and locations, so visitors can browse and share images.</p>
-        <span class="gh">View code →</span>
-      </a>
-      <a class="web-card reveal" data-k="flask" href="https://github.com/peter302/one-minute-pitch" target="_blank" rel="noopener">
-        <div class="top"><span class="tag">Flask</span><span class="year">2020</span></div>
-        <h4>One Minute Pitch</h4>
-        <p>Share short pitches by category (pick-up lines, interviews, products), then comment and vote on others.</p>
-        <span class="gh">View code →</span>
-      </a>
-      <a class="web-card reveal" data-k="flask" href="https://github.com/peter302/flask-blog-post" target="_blank" rel="noopener">
-        <div class="top"><span class="tag">Flask</span><span class="year">2020</span></div>
-        <h4>Flask Blog</h4>
-        <p>A multi-user blog with authentication, posts, and threaded comments from other readers.</p>
-        <span class="gh">View code →</span>
-      </a>
-      <a class="web-card reveal" data-k="flask" href="https://github.com/peter302/movie-list" target="_blank" rel="noopener">
-        <div class="top"><span class="tag">Flask</span><span class="year">2020</span></div>
-        <h4>Movie List</h4>
-        <p>Browse and search movies from a public movie API, with reviews, deployed to Heroku.</p>
-        <span class="gh">View code →</span>
-      </a>
-      <a class="web-card reveal" data-k="flask" href="https://github.com/peter302/news-highlight" target="_blank" rel="noopener">
-        <div class="top"><span class="tag">Flask</span><span class="year">2020</span></div>
-        <h4>News Highlights</h4>
-        <p>Headlines from BBC, Al Jazeera, ANSA and more, pulled from a news API and shown per source.</p>
-        <span class="gh">View code →</span>
-      </a>
-      <a class="web-card reveal" data-k="angular" href="https://github.com/peter302/GitSearch" target="_blank" rel="noopener">
-        <div class="top"><span class="tag">Angular</span><span class="year">2019</span></div>
-        <h4>GitSearch</h4>
+
+      <a class="tile t-ink reveal" data-tilt href="https://github.com/peter302/GitSearch" target="_blank" rel="noopener">
+        <span class="kicker">Angular</span>
+        <h3>GitSearch</h3>
         <p>Search GitHub users and their repositories through the GitHub API, in a single-page Angular app.</p>
-        <span class="gh">View code →</span>
+        <div class="visual">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i></div>
+            <div class="body">
+              <div class="row" style="border:2px solid #e4e4e7;border-radius:10px;padding:8px 10px"><span style="font-size:13px;color:#71717a">⌕ peter302</span></div>
+              <div class="row"><span class="dot" style="background:linear-gradient(135deg,#6366f1,#ec4899)"></span><div style="flex:1;display:grid;gap:6px"><div class="blk" style="width:45%"></div><div class="blk" style="width:30%;height:9px"></div></div></div>
+              <div class="row"><div class="blk" style="width:30%;background:#c7d2fe"></div><div class="blk" style="width:25%;background:#fecdd3"></div><div class="blk" style="width:20%;background:#bbf7d0"></div></div>
+            </div>
+          </div>
+        </div>
       </a>
-      <a class="web-card reveal" data-k="angular" href="https://github.com/peter302/quote" target="_blank" rel="noopener">
-        <div class="top"><span class="tag">Angular</span><span class="year">2019</span></div>
-        <h4>Quote App</h4>
-        <p>Add quotes with their author and submitter, upvote or downvote them, and see the top quote highlighted.</p>
-        <span class="gh">View code →</span>
-      </a>
-      <a class="web-card reveal" data-k="angular" href="https://github.com/peter302/Facts-Africa" target="_blank" rel="noopener">
-        <div class="top"><span class="tag">Angular</span><span class="year">2020</span></div>
-        <h4>Facts Africa</h4>
-        <p>A buyer–vendor invoicing portal in Angular 8: vendors upload invoices, buyers manage their vendors and review invoices.</p>
-        <span class="gh">View code →</span>
-      </a>
-      <a class="web-card reveal" data-k="frontend" href="https://github.com/peter302/OAP" target="_blank" rel="noopener">
-        <div class="top"><span class="tag">HTML / CSS / JS</span><span class="year">2018</span></div>
-        <h4>Online Advert Platform</h4>
-        <p>A marketplace page where sellers show their goods with contact details and location.</p>
-        <span class="gh">View code →</span>
-      </a>
-      <a class="web-card reveal" data-k="frontend" href="https://github.com/peter302/worldwideweather" target="_blank" rel="noopener">
-        <div class="top"><span class="tag">HTML / CSS / JS</span><span class="year">2018</span></div>
-        <h4>Worldwide Weather</h4>
-        <p>Uses your device location to show live weather from the nearest weather station.</p>
-        <span class="gh">View code →</span>
-      </a>
-      <a class="web-card reveal" data-k="frontend" href="https://github.com/peter302/anita-kitchen" target="_blank" rel="noopener">
-        <div class="top"><span class="tag">HTML / CSS</span><span class="year">2018</span></div>
-        <h4>Anita's Kitchen</h4>
-        <p>A responsive restaurant landing page with breakfast, lunch, dinner and happy-hour menus.</p>
-        <span class="gh">View code →</span>
-      </a>
-    </div>
-    <p class="more reveal">Plus smaller games and exercises like Pig Dice, Ping Pong and a calculator. <a href="https://github.com/peter302?tab=repositories" target="_blank" rel="noopener">See all repositories ↗</a></p>
-  </div>
-</section>
 
-<section id="skills">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div><span class="num">03 / Skills</span><h2>Tools I reach for.</h2></div>
-      <p>Python is home base, for both the model and the server behind it.</p>
     </div>
+
+    <div class="list reveal">
+      <a class="item" href="https://github.com/peter302/flask-blog-post" target="_blank" rel="noopener"><b>Flask Blog</b><p>Multi-user blog with authentication, posts and comments.</p><span class="badge b-fl">Flask</span></a>
+      <a class="item" href="https://github.com/peter302/movie-list" target="_blank" rel="noopener"><b>Movie List</b><p>Browse and search movies from a public movie API, with reviews.</p><span class="badge b-fl">Flask</span></a>
+      <a class="item" href="https://github.com/peter302/news-highlight" target="_blank" rel="noopener"><b>News Highlights</b><p>Headlines from BBC, Al Jazeera, ANSA and more, per source.</p><span class="badge b-fl">Flask</span></a>
+      <a class="item" href="https://github.com/peter302/project-lis" target="_blank" rel="noopener"><b>Project Showcase</b><p>Post projects to be rated, then like and comment on others' work.</p><span class="badge b-dj">Django</span></a>
+      <a class="item" href="https://github.com/peter302/tribune" target="_blank" rel="noopener"><b>Tribune</b><p>A news site with articles, an editors' admin and a newsletter sign-up.</p><span class="badge b-dj">Django</span></a>
+      <a class="item" href="https://github.com/peter302/petergallary" target="_blank" rel="noopener"><b>Personal Gallery</b><p>Photo gallery organised by category and location.</p><span class="badge b-dj">Django</span></a>
+      <a class="item" href="https://github.com/peter302/quote" target="_blank" rel="noopener"><b>Quote App</b><p>Add quotes, vote on them, and see the top quote highlighted.</p><span class="badge b-ng">Angular</span></a>
+      <a class="item" href="https://github.com/peter302/Facts-Africa" target="_blank" rel="noopener"><b>Facts Africa</b><p>Buyer–vendor invoicing portal: vendors upload invoices, buyers review them.</p><span class="badge b-ng">Angular</span></a>
+      <a class="item" href="https://github.com/peter302/worldwideweather" target="_blank" rel="noopener"><b>Worldwide Weather</b><p>Live weather from the station nearest your device's location.</p><span class="badge b-fe">HTML / JS</span></a>
+      <a class="item" href="https://github.com/peter302/OAP" target="_blank" rel="noopener"><b>Online Advert Platform</b><p>Marketplace page where sellers list goods with contact and location.</p><span class="badge b-fe">HTML / JS</span></a>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="label reveal"><h2>Skills</h2><span>Python for both the model and the server behind it</span></div>
     <div class="skills">
-      <div class="skill reveal">
-        <h4>Machine Learning</h4>
-        <ul><li>LightGBM &amp; Random Forests</li><li>scikit-learn pipelines</li><li>Imbalanced data (SMOTE)</li><li>Cross-validation &amp; metric design</li><li>Feature engineering</li></ul>
-      </div>
-      <div class="skill reveal">
-        <h4>Data</h4>
-        <ul><li>Python &amp; pandas</li><li>Jupyter notebooks</li><li>seaborn &amp; matplotlib</li><li>Exploratory analysis</li><li>R for data analysis</li></ul>
-      </div>
-      <div class="skill reveal">
-        <h4>Web</h4>
-        <ul><li>Django &amp; Flask</li><li>Angular &amp; TypeScript</li><li>JavaScript, HTML, CSS</li><li>PostgreSQL &amp; REST APIs</li><li>Git, Linux, Heroku</li></ul>
-      </div>
+      <div class="skill reveal"><h3><i style="background:#6366f1"></i>Machine Learning</h3><div class="chips"><span>LightGBM</span><span>Random Forest</span><span>scikit-learn</span><span>SMOTE</span><span>Cross-validation</span><span>Feature engineering</span></div></div>
+      <div class="skill reveal"><h3><i style="background:#f59e0b"></i>Data</h3><div class="chips"><span>Python</span><span>pandas</span><span>Jupyter</span><span>seaborn</span><span>matplotlib</span><span>R</span></div></div>
+      <div class="skill reveal"><h3><i style="background:#10b981"></i>Web</h3><div class="chips"><span>Django</span><span>Flask</span><span>Angular</span><span>TypeScript</span><span>JavaScript</span><span>PostgreSQL</span><span>Git</span><span>Linux</span><span>Heroku</span></div></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="journey">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div><span class="num">04 / Journey</span><h2>From web pages to models.</h2></div>
-      <p>Each stage built on the last: front-end basics, then back-ends and data, then learning from that data.</p>
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="tile t-indigo contact reveal">
+      <h2>Let's build something together.</h2>
+      <p>I'm open to roles and collaborations in machine learning, data science and Python development.</p>
+      <a class="pill" href="https://github.com/peter302" target="_blank" rel="noopener">Find me on GitHub ↗</a>
     </div>
-    <div class="timeline">
-      <div class="t-item reveal"><span class="t-year">2018</span><div><h4>First lines of code</h4><p>Started with HTML, CSS and JavaScript at Moringa School: landing pages, a weather site, an advert platform, and browser games like Pig Dice.</p></div></div>
-      <div class="t-item reveal"><span class="t-year">2019 – 2021</span><div><h4>Full-stack developer</h4><p>Built and deployed Django and Flask apps with authentication, uploads, voting and comments, and Angular single-page apps that use public APIs.</p></div></div>
-      <div class="t-item reveal"><span class="t-year">2022</span><div><h4>Into data</h4><p>Moved into data analysis with pandas and Jupyter: cleaning real datasets, exploring them, and visualising what they show.</p></div></div>
-      <div class="t-item reveal"><span class="t-year">2026</span><div><h4>Machine learning</h4><p>Completed the Applied Data Science Lab at WorldQuant University and competed in Zindi prediction challenges, building cross-validated models for financial and climate risk.</p></div></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section id="contact" class="contact">
-  <div class="wrap reveal">
-    <span class="eyebrow">Open to opportunities</span>
-    <h2>Let's build something <em style="color:var(--accent)">together</em>.</h2>
-    <p>I'm looking for roles and collaborations in machine learning, data science and Python development.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://github.com/peter302" target="_blank" rel="noopener">Find me on GitHub ↗</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span>© <span id="yr">2026</span> Peter Kuria</span>
-    <span>Built by hand, hosted on GitHub Pages</span>
-  </div>
-</footer>
+  <footer><span>© <span id="yr">2026</span> Peter Kuria</span><span>Hosted on GitHub Pages</span></footer>
+</div>
 
 <script>
   // Reveal on scroll
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // Project filters
-  const buttons = document.querySelectorAll('.filters button');
-  buttons.forEach(b => b.addEventListener('click', () => {
-    buttons.forEach(x => x.classList.toggle('on', x === b));
-    const f = b.dataset.f;
-    document.querySelectorAll('#webGrid .web-card').forEach(c => {
-      const show = f === 'all' || c.dataset.k === f;
-      c.classList.toggle('hide', !show);
-      if (show) c.classList.add('in');
+  // Gentle 3D tilt on project tiles
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (fine && !calm) {
+    document.querySelectorAll('[data-tilt]').forEach(el => {
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `perspective(1200px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) scale(1.01)`;
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = ''; });
     });
-  }));
+  }
 
   document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
