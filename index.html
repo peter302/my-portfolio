@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Peter Kuria — Machine Learning &amp; Web Developer</title>
 <meta name="description" content="Peter Kuria builds machine learning models for risk prediction and full-stack web applications with Django, Flask and Angular.">
@@ -117,7 +118,7 @@
   .metric b { font-family: var(--serif); font-weight: 400; font-size: 32px; white-space: nowrap; }
   .bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; margin-top: -6px; }
   .bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width 1.2s cubic-bezier(.2,.7,.2,1); }
-  .in .bar i { width: var(--w); }
+  .in .bar i, html:not(.js) .bar i { width: var(--w); }
   .arrow { display: inline-block; margin-top: 20px; font-size: 14px; font-weight: 500; color: var(--accent); }
 
   .notebooks { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
@@ -175,10 +176,10 @@
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
   /* Reveal */
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.in { opacity: 1; transform: none; }
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
     .bar i { transition: none; }
     html { scroll-behavior: auto; }
   }
